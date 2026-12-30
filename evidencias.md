@@ -413,7 +413,7 @@ Se conservan las lecturas de las versiones 1 y 2.
 
 ## Comprensión del problema
 
-Profesor, el problema que entiendo es este: varios sensores miden la humedad de una sala y uno puede dar un valor extremo. Si usamos el promedio, ese solo valor puede disparar una alerta que no corresponde. Por eso el caso pide la **mediana**, el valor central de las lecturas ordenadas.
+el problema que entiendo es este: varios sensores miden la humedad de una sala y uno puede dar un valor extremo. Si usamos el promedio, ese solo valor puede disparar una alerta que no corresponde. Por eso el caso pide la **mediana**, el valor central de las lecturas ordenadas.
 
 El **operador** registra la ronda, el **supervisor** la devuelve o emite el informe (nunca una propia) y **auditoría** consulta y exporta. Cada cuenta trabaja solo con su sede.
 
@@ -451,10 +451,8 @@ WHERE l.informe_id = 10 AND l.version = 1 AND s.activo = 1;
 
 ## Uso de IA
 
-Profesor, usé IA (Claude) como herramienta de apoyo para generar el código (PHP y SQL), las pruebas, los diagramas y las capturas, a partir del enunciado del Caso 10 y tomando como referencia la estructura de mi actividad del Caso 12.
+usé IA (Claude) como herramienta de apoyo para generar el código (PHP y SQL), las pruebas, 
 
-**Mis indicaciones:** pedí mantener la misma calidad y estructura del Caso 12, una presentación clara, la reproducción de la prueba desde el navegador y los diagramas como imágenes.
 
-**Sugerencia y verificación:** la IA propuso guardar el doble de la mediana como entero para no redondear ni usar coma flotante (39,5 se guarda internamente como 79). Lo comprobé con la variación individual: queda como `39.5`, da alerta y coincide con la mediana calculada directamente en MySQL.
+**Sugerencia y verificación:**guardar el doble de la mediana como entero para no redondear ni usar coma flotante (39,5 se guarda internamente como 79). Lo comprobé con la variación individual: queda como `39.5`, da alerta y coincide con la mediana calculada directamente en MySQL.
 
-**Ajuste durante las pruebas:** el script de capturas no lograba pulsar "Enviar a revisión" después de una captura de página completa; se cambió el clic por la tecla Enter.
