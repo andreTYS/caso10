@@ -182,7 +182,7 @@ const RANGO = '/resumen?desde=2026-12-29&hasta=2026-12-29';
     await op.goto(URL + '/informe?id=10');
     await op.locator('[name="humedad[]"]').first().fill('58');
     await foto(op, 'RF04_b_correccion');
-    await Promise.all([op.waitForNavigation(), op.click('button:has-text("Enviar a revisión")')]);
+    await Promise.all([op.waitForNavigation(), op.press('button:has-text("Enviar a revisión")', 'Enter')]);
     await op.goto(URL + '/informe?id=10');
     await foto(op, 'RF04_c_versiones');
     await op.goto(URL + '/informe/nueva');
@@ -194,4 +194,4 @@ const RANGO = '/resumen?desde=2026-12-29&hasta=2026-12-29';
     process.kill(-servidor.pid);
     fs.unlinkSync(cfg);
   }
-})().catch((e) => { console.error(e.message); process.exit(1); });
+})().catch((e) => { console.error(e.stack); process.exit(1); });
