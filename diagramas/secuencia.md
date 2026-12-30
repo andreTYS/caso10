@@ -1,5 +1,7 @@
 # Secuencia CU03: emitir informe (ajustado)
 
+![secuencia](secuencia.png)
+
 ```mermaid
 sequenceDiagram
   participant N as Navegador

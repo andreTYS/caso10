@@ -3,6 +3,8 @@
 Ajustes respecto del enunciado: Auditoría también consulta el expediente de su sede (CU01), CU05 verifica permisos,
 el operador usa CU02 para reenviar lo devuelto y CU03/CU04 excluyen las solicitudes propias.
 
+![casos_de_uso](casos_de_uso.png)
+
 ```mermaid
 flowchart LR
   O([Operador])

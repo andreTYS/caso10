@@ -3,6 +3,8 @@
 `Sala`, `Sensor`, `Lectura`, `Resultado`, `DetalleInforme` y `Confirmacion` se guardan como tablas
 (ver `sql/01_esquema.sql`); el repositorio las maneja sin clases PHP propias. Se añaden `Mediana` y `Reloj`.
 
+![clases](clases.png)
+
 ```mermaid
 classDiagram
   class Controlador {
