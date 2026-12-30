@@ -33,6 +33,8 @@ En XAMPP (Windows) usa Git Bash; solo se probó con MySQL 8.0 en Linux.
 extensión `curl` y bash. P08 usa varios procesos del servidor de PHP, que no están disponibles en Windows:
 ejecútalo en Linux, macOS o WSL.
 
+Video de la prueba P08: `node pruebas/reproducir.js` (además requiere `ffmpeg`).
+
 Capturas: `node pruebas/capturas.js` (requiere Node y Playwright; recarga la base `sensores`).
 
 Verificación de solo lectura con MySQLi: `php pruebas/verificar.php 10`

@@ -395,6 +395,22 @@ Se conservan las lecturas de las versiones 1 y 2.
 
 ![RF04_c_versiones](pruebas/capturas/RF04_c_versiones.png)
 
+## Reproducción desde el navegador y dónde se bloquea el recurso
+
+**Prueba reproducida:** P08, dos supervisores confirman la versión 1 del informe 10.
+
+**Video:** [P08_reproduccion.mp4](pruebas/P08_reproduccion.mp4) (se regenera con `node pruebas/reproducir.js`).
+
+**Pasos**
+
+1. Restaurar los datos: `sql/restaurar.sh base`.
+2. Abrir dos navegadores: `sup_centro` y `sup_centro2`, ambos en `/informe?id=10`.
+3. En una consola de MySQL bloquear la sala: `BEGIN; SELECT id FROM salas WHERE id=1 FOR UPDATE;`
+4. Pulsar "Emitir informe" en los dos navegadores. Ambos quedan esperando.
+5. Liberar con `COMMIT;`. Uno confirma (versión 2) y el otro recibe 409.
+
+**Dónde se bloquea:** en `src/RepositorioPDO.php`, método `bloquearSala()`, que ejecuta `SELECT id FROM salas WHERE id = ? FOR UPDATE`. Lo llama `ServicioInforme::confirmar()` al empezar la transacción; después bloquea el informe (`bloquear()`) y sus lecturas con los sensores (`bloquearLecturas()`), siempre en ese orden. La segunda petición espera en la primera línea y, al entrar, ya encuentra la versión nueva. Como respaldo, `UNIQUE (informe_id)` en `resultados` impide un segundo resultado.
+
 ## Comprensión del problema
 
 Un archivo histórico compara la humedad medida por varios sensores. Un sensor con una lectura extrema puede subir el promedio y dar una alerta innecesaria, por eso se usa la **mediana**: el valor central de las lecturas ordenadas.
