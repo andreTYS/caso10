@@ -1,7 +1,7 @@
 # Clases (ajustado)
 
 `Sala`, `Sensor`, `Lectura`, `Resultado`, `DetalleInforme` y `Confirmacion` se guardan como tablas
-(ver `sql/01_esquema.sql`); el repositorio las maneja sin clases PHP propias. Se añaden `Mediana` y `Reloj`.
+(ver `sql/01_esquema.sql`); en mi solución el repositorio las maneja sin clases PHP propias. Añadí `Mediana` y `Reloj`.
 
 ![clases](clases.png)
 

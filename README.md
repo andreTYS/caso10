@@ -2,7 +2,7 @@
 
 **Estudiante:** Yucra Andre · Actividad 07 · Taller de Programación Web
 
-PHP 8.1+ y MySQL 8, sin framework.
+Profesor, presento mi solución del Caso 10, desarrollada en PHP 8.1+ y MySQL 8, sin framework.
 
 ![Expediente](pruebas/capturas/P01_f_confirmado.png)
 
@@ -49,7 +49,7 @@ Verificación de solo lectura con MySQLi: `php pruebas/verificar.php 10`
 | `pruebas/` | Ejecutor, verificación MySQLi y capturas |
 | `diagramas/` | Casos de uso, secuencia y clases |
 
-## Decisiones para explicar
+## Decisiones de diseño que puedo sustentar
 
 **Sede.** Se compara `cuentas.sede_id` de la sesión (releído de MySQL) con `informes.sede_id`, que una clave foránea
 compuesta obliga a ser la sede real de la sala. La sede nunca se toma del formulario.
@@ -71,6 +71,8 @@ En MySQL se conserva en `DECIMAL(4,1)`.
 
 ## Supuestos
 
+Donde el enunciado no lo precisaba, trabajé con estos criterios:
+
 - La versión sube al reenviar una solicitud devuelta y al confirmar. Devolver no la sube.
 - Todos los sensores de la sala registran lectura, también los inactivos; estos no entran en el cálculo.
 - Cuenta el estado activo o inactivo del sensor al momento de confirmar; el detalle lo deja guardado.
@@ -78,4 +80,4 @@ En MySQL se conserva en `DECIMAL(4,1)`.
 
 ## Evidencias
 
-Resultados de las pruebas, capturas, explicación del caso y uso de IA: [evidencias.md](evidencias.md).
+En [evidencias.md](evidencias.md) están los resultados de las pruebas, las capturas, mi explicación del caso, la comparación con otras medias y el uso de IA.

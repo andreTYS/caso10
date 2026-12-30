@@ -413,11 +413,11 @@ Se conservan las lecturas de las versiones 1 y 2.
 
 ## Comprensión del problema
 
-Un archivo histórico compara la humedad medida por varios sensores. Un sensor con una lectura extrema puede subir el promedio y dar una alerta innecesaria, por eso se usa la **mediana**: el valor central de las lecturas ordenadas.
+Profesor, el problema que entiendo es este: varios sensores miden la humedad de una sala y uno puede dar un valor extremo. Si usamos el promedio, ese solo valor puede disparar una alerta que no corresponde. Por eso el caso pide la **mediana**, el valor central de las lecturas ordenadas.
 
 El **operador** registra la ronda, el **supervisor** la devuelve o emite el informe (nunca una propia) y **auditoría** consulta y exporta. Cada cuenta trabaja solo con su sede.
 
-## Cómo funciona
+## Cómo funciona mi solución
 
 1. El operador registra un entero de 0 a 100 por sensor: queda en revisión, versión 1.
 2. El supervisor lo devuelve con un motivo o emite el informe.
@@ -425,14 +425,36 @@ El **operador** registra la ronda, el **supervisor** la devuelve o emite el info
 4. Se ordenan los valores y se calcula la mediana. Fuera de 40 a 60 (incluidos) hay alerta.
 5. El expediente queda confirmado, versión 2, con su detalle e historial.
 
-**Ejemplo:** 80, 42, 61 y 60 ordenados son 42, 60, 61, 80. La mediana es (60 + 61) / 2 = 60,5, con alerta. El promedio sería 60,75: la lectura de 80 pesa mucho más en el promedio que en la mediana.
+Separé el código en vista → controlador → servicio → repositorio PDO → MySQL. Cada operación es una transacción, la sala se bloquea ante peticiones simultáneas y cada formulario lleva una clave para reconocer reenvíos.
 
-**Estructura:** vista → controlador → servicio → repositorio PDO → MySQL. Cada operación es una transacción, la sala se bloquea ante peticiones simultáneas y cada formulario lleva una clave para reconocer reenvíos.
+## Comparación con otras medias
+
+Para entender por qué se pide la mediana, comparé otras medidas con los datos de partida y con un caso con una lectura extrema:
+
+| Lecturas | Mediana | Aritmética | Recortada (sin mayor ni menor) | Geométrica | Armónica |
+|---|---|---|---|---|---|
+| 80, 42, 61, 60 | 60,5 (alerta) | 60,75 (alerta) | 60,5 (alerta) | 59,22 (sin alerta) | 57,66 (sin alerta) |
+| 45, 50, 55, 99 | 52,5 (sin alerta) | 62,25 (alerta) | 52,5 (sin alerta) | 59,16 (sin alerta) | 56,73 (sin alerta) |
+
+- La **aritmética** se deja arrastrar por el 99 y da una alerta innecesaria.
+- La **geométrica** y la **armónica** reducen el peso de los valores altos, pero cambian el resultado de los datos de partida y fallan si una lectura es 0 (la armónica no se puede calcular).
+- La **recortada** coincide aquí con la mediana porque hay 4 datos; con más sensores ya no serían iguales.
+
+Me quedo con la mediana: es la regla del caso, resiste valores extremos y con enteros se calcula de forma exacta.
+
+La primera fila se puede comprobar en MySQL (la media aritmética):
+
+```sql
+SELECT AVG(l.humedad) FROM informe_lecturas l JOIN sensores s ON s.id = l.sensor_id
+WHERE l.informe_id = 10 AND l.version = 1 AND s.activo = 1;
+```
 
 ## Uso de IA
 
-**En qué se usó:** se usó IA (Claude) para generar el código (PHP y SQL), las pruebas, los diagramas y las capturas, a partir del enunciado del Caso 10 y tomando como referencia la estructura de la actividad del Caso 12.
+Profesor, usé IA (Claude) como herramienta de apoyo para generar el código (PHP y SQL), las pruebas, los diagramas y las capturas, a partir del enunciado del Caso 10 y tomando como referencia la estructura de mi actividad del Caso 12.
 
-**Sugerencia y verificación:** la IA propuso guardar el doble de la mediana como entero para no redondear ni usar coma flotante. Se verificó con la variación individual: 39,5 se guarda como `39.5` y da alerta, y la misma mediana calculada directamente en MySQL coincide.
+**Mis indicaciones:** pedí mantener la misma calidad y estructura del Caso 12, una presentación clara, la reproducción de la prueba desde el navegador y los diagramas como imágenes.
 
-**Qué se ajustó:** el script de capturas no lograba pulsar "Enviar a revisión" después de una captura de página completa; se cambió el clic por la tecla Enter.
+**Sugerencia y verificación:** la IA propuso guardar el doble de la mediana como entero para no redondear ni usar coma flotante (39,5 se guarda internamente como 79). Lo comprobé con la variación individual: queda como `39.5`, da alerta y coincide con la mediana calculada directamente en MySQL.
+
+**Ajuste durante las pruebas:** el script de capturas no lograba pulsar "Enviar a revisión" después de una captura de página completa; se cambió el clic por la tecla Enter.
